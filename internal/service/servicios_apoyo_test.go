@@ -225,11 +225,9 @@ func TestMetricasConcurrenciaYEmailRegex(t *testing.T) {
 	m := NuevasMetricas()
 	var wg sync.WaitGroup
 	for range 10 {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
+		wg.Go(func() {
 			m.Sumar("reservas_ok", 1)
-		}()
+		})
 	}
 	wg.Wait()
 
